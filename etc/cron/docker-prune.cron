@@ -1,0 +1,15 @@
+# /etc/cron.d/docker-prune — non-systemd alternative.
+#
+# Copy this file into /etc/cron.d/ on hosts running only cron (Alpine,
+# some minimal Debian images, macOS via launchd-cron shim).
+#
+# Two things to note if you have not written a /etc/cron.d file before:
+#   1. cron's PATH is minimal — set it explicitly.
+#   2. flock(1) prevents overlap if a previous prune is still running.
+
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+INSTALL_PATH=/opt/docker-prune-disk-cleanup-cron
+
+# min hr dom mon dow  user  command
+30   4  *   *   0     root  flock -n /var/lock/docker-prune.lock $INSTALL_PATH/bin/docker-prune.sh --older-than 168h >> /var/log/docker-prune.log 2>&1
