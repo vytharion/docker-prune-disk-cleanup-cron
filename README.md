@@ -55,7 +55,20 @@ Step through the lessons chronologically. Each commit leaves the tree in a
 runnable state — `./bin/docker-disk-report.sh` works at every commit past
 lesson 1.
 
-<!-- appended after Phase 2 commits land -->
+| Step | Commit | Description |
+|---|---|---|
+| 0 | [`b291ec9`](https://github.com/vytharion/docker-prune-disk-cleanup-cron/commit/b291ec9) | Project scaffold — README, LICENSE, .gitignore. |
+| 1 | [`91ac9d4`](https://github.com/vytharion/docker-prune-disk-cleanup-cron/commit/91ac9d4) | Read-only disk auditor built on `docker system df` + `jq`. |
+| 2 | [`ecde527`](https://github.com/vytharion/docker-prune-disk-cleanup-cron/commit/ecde527) | `docker-prune.sh` with per-category toggles and `--older-than` safety. |
+| 3 | [`522990c`](https://github.com/vytharion/docker-prune-disk-cleanup-cron/commit/522990c) | systemd service + weekly Sun 04:30 timer with 15-minute jitter. |
+| 4 | [`30910c4`](https://github.com/vytharion/docker-prune-disk-cleanup-cron/commit/30910c4) | Cron alternative + `smoke.sh` dry-run harness. |
+
+To replay a specific step:
+
+```bash
+git checkout 522990c
+bash tests/smoke.sh
+```
 
 ## Repo layout
 
