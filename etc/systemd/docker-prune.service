@@ -1,0 +1,22 @@
+[Unit]
+Description=Weekly Docker prune sweep (images / containers / volumes / build cache)
+Documentation=https://github.com/vytharion/docker-prune-disk-cleanup-cron
+Requires=docker.service
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+# Adjust InstallPath to wherever the repo is checked out on the host.
+Environment=InstallPath=/opt/docker-prune-disk-cleanup-cron
+ExecStart=/bin/bash -lc '${InstallPath}/bin/docker-prune.sh --older-than 168h'
+# Hard cap so a runaway prune (huge dangling volume delete) does not stall
+# the timer's next trigger.
+TimeoutStartSec=30min
+# Log everything to the journal — read via `journalctl -u docker-prune`.
+StandardOutput=journal
+StandardError=journal
+# Run as root; Docker socket access is required.
+User=root
+
+[Install]
+WantedBy=multi-user.target

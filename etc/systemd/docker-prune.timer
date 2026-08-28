@@ -1,0 +1,16 @@
+[Unit]
+Description=Weekly trigger for docker-prune.service (Sun 04:30)
+Documentation=https://github.com/vytharion/docker-prune-disk-cleanup-cron
+
+[Timer]
+# 04:30 every Sunday. Adjust to your traffic trough.
+OnCalendar=Sun *-*-* 04:30:00
+# If the box was down at the scheduled time, run on next boot.
+Persistent=true
+# Small randomised delay so multi-node fleets don't hammer the registry
+# for post-prune re-pulls at the exact same second.
+RandomizedDelaySec=15min
+Unit=docker-prune.service
+
+[Install]
+WantedBy=timers.target
